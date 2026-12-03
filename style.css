@@ -1,0 +1,286 @@
+@import url(https://fonts.googleapis.com/css?family=Inter:100,200,300,regular,500,600,700,800,900,100italic,200italic,300italic,italic,500italic,600italic,700italic,800italic,900italic);
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Inter", sans-serif;
+}
+
+:root {
+  --dark-color: #1d2028;
+  --card-color: #272b43;
+  --card-hover: #343954;
+  --toggle-color: linear-gradient(
+    90deg,
+    var(--accent-blue),
+    var(--accent-green)
+  );
+  --hidden-color: #202230;
+  --light-color: #fafeff;
+  --dark-text: #8b97c6;
+  --increament-color: #1db489;
+  --decreament-color: #dc414c;
+  --accent-blue: #4295cb;
+  --accent-green: #3dd091;
+}
+
+:root[data-theme="light"] {
+  --dark-color: #ffffff;
+  --card-color: #eff1f9;
+  --light-color: #11131a;
+  --dark-text: #4c5166;
+  --card-hover: #e1e3f0;
+  --toggle-color: #6c6e74;
+  --hidden-color: #f8f9fd;
+}
+
+/* main HTML code */
+.container {
+  max-width: 1140px;
+  padding-inline: 20px;
+  margin: auto;
+}
+
+.navBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+h1 {
+  font-size: 34px;
+  font-weight: 600;
+  letter-spacing: 1;
+}
+
+.nav-toggle {
+  display: flex;
+  gap: 2rem;
+  align-items: center;
+  justify-content: center;
+}
+
+.toggle-div {
+  width: 75px;
+  height: 35px;
+  background: var(--toggle-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.toggle-div:hover {
+  background: linear-gradient(90deg, var(--accent-blue), var(--accent-green));
+}
+
+.nav-toggle:has(.toggle-div:hover) h3 {
+  transition: all 0.3s ease;
+  color: #fff;
+}
+
+.container.light .nav-toggle:has(.toggle-div:hover) h3 {
+  color: var(--dark-text);
+}
+
+.circle {
+  position: relative;
+  left: -20px;
+  top: 0.4px;
+  height: 26px;
+  width: 26px;
+  border-radius: 100%;
+  background: var(--dark-color);
+  transition: 0.5s ease;
+  z-index: 100;
+}
+
+.media-followers h1 {
+  margin-top: 16px;
+  font-size: 56px;
+}
+
+.status-update {
+  margin-top: 18px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+}
+
+/* dark theme */
+body {
+  background: var(--dark-color);
+  color: var(--light-color);
+  position: relative;
+}
+
+h3 {
+  color: var(--dark-text);
+  font-size: 16px;
+  font-weight: 600;
+}
+
+/* light theme */
+.container.light .circle {
+  left: 20px;
+}
+
+/* uttilities */
+.my-sm {
+  margin-block: 6px;
+}
+.my-1 {
+  margin-block: 1rem;
+}
+.my-2 {
+  margin-block: 1.5rem;
+}
+.my-3 {
+  margin-block: 2rem;
+}
+.my-4 {
+  margin-block: 2.5rem;
+}
+.my-5 {
+  margin-block: 3rem;
+}
+
+.py-1 {
+  padding-block: 1rem;
+}
+.py-2 {
+  padding-block: 1.5rem;
+}
+.py-3 {
+  padding-block: 2rem;
+}
+.py-4 {
+  padding-block: 2.5rem;
+}
+.py-5 {
+  padding-block: 3rem;
+}
+
+.g-sm {
+  gap: 0.5rem;
+}
+.g-1 {
+  gap: 1rem;
+}
+.g-2 {
+  gap: 1.5rem;
+}
+.g-3 {
+  gap: 2rem;
+}
+.g-4 {
+  gap: 2.5rem;
+}
+.g-5 {
+  gap: 3rem;
+}
+
+.text-center {
+  text-align: center;
+}
+
+.flex {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 1fr;
+  gap: 2.5rem;
+}
+
+.card {
+  background: var(--card-color);
+  width: 100%;
+  padding: 1.5rem;
+  border-radius: 6px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 3px 8px 12px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.card:hover {
+  background: var(--card-hover);
+}
+
+.letter-space {
+  letter-spacing: 5px;
+  font-weight: 400;
+  font-size: 14px;
+}
+
+.increament {
+  color: var(--increament-color);
+}
+
+.decreament {
+  color: var(--decreament-color);
+}
+
+.color-bar {
+  height: 3px;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+}
+
+.insta-bg {
+  background: linear-gradient(90deg, #fdc366, #ee877e, #df4896);
+}
+
+.space-bet {
+  justify-content: space-between;
+}
+
+.card h3 {
+  font-size: 14px;
+}
+
+.hidden-bg {
+  width: 100%;
+  position: absolute;
+  background-color: var(--hidden-color);
+  height: 340px;
+  border-radius: 40px;
+  top: -50px;
+  left: 0;
+  right: 0;
+  z-index: -100;
+  box-shadow: 1px 3px 16px rgba(0, 0, 0, 0.1);
+}
+
+/* media query */
+@media (max-width: 1000px) {
+  .grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 700px) {
+  .navBar {
+    flex-direction: column;
+    text-align: center;
+    gap: 10px;
+  }
+}
+
+@media (max-width: 550px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
